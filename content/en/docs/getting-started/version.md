@@ -3,25 +3,25 @@ title: "Which version should I use?"
 description: "Understanding stable vs beta releases and v1.5.x vs v2.0.0"
 icon: "numbers"
 date: "2025-10-28T22:14:01Z"
-lastmod: "2026-11-23T00:00:00Z"
+lastmod: "2026-11-24T00:00:00Z"
 order: 5
 ---
 
 FileBrowser Quantum comes with two release channels (**stable** and **beta**) across **v1.5.x**, **v2.0.x**, and **v2.1.x**. Choosing the right version is an important first step.
 
 {{% alert context="info" %}}
-**Current state:** **`stable`** and **`latest`** point to **v2.0.2-stable** (current v2.0.x stable). **v1.5.x** is maintained on the **`1.5-stable`** tag only — not on `stable`/`latest`. **v2.1.x** is on the **`beta`** channel (for example **v2.1.6-beta**). Upgrading from v1.x to v2.0.x requires a one-time migration — see {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing tags.
+**Current state:** **`stable`** and **`latest`** point to **v2.1.0-stable** (current v2.1.x stable). **v1.5.x** is maintained on the **`1.5-stable`** tag only — not on `stable`/`latest`. **v2.0.x** remains on **`2.0-stable`** for installs pinned to that minor line. Upgrading from v1.x to v2.0.x requires a one-time migration — see {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing tags.
 {{% /alert %}}
 
 {{% alert context="success" %}}
-**Recommended for new users:** Start with **v2.0.x (`stable` / `2.0-stable`)**. Use **`beta` / `2.1-beta`** when you want v2.1.x features before they reach stable. Stay on **`1.5-stable`** only if you must remain on legacy v1.5.x until you are ready to migrate.
+**Recommended for new users:** Start with **v2.1.x (`stable` / `latest` / `2.1-stable` / `2-stable`)**. Pin **`2.0-stable`** only if you must stay on v2.0.x until you are ready to move to v2.1.x. Stay on **`1.5-stable`** only if you must remain on legacy v1.5.x until you are ready to migrate.
 {{% /alert %}}
 
 ## Release Types
 
-### Stable Release (v2.0.x)
+### Stable Release (v2.1.x)
 
-The `stable` and `latest` tags currently track **v2.0.x** (patch releases such as **v2.0.2-stable**). For production on the v2.0.x line, pin **`2.0-stable`** (or a full tag such as **`2.0.2-stable`**). The **`2-stable`** major tag moves to the next stable minor when v2.1.x ships — use it only if you intend to follow that upgrade. Ideal for:
+The `stable` and `latest` tags currently track **v2.1.x** (for example **v2.1.0-stable**). For production on the v2.1.x line, pin **`2.1-stable`** (or a full tag such as **`2.1.0-stable`**). The **`2-stable`** major tag tracks the current stable minor on v2 (now **v2.1.x**). **`2.0-stable`** remains on v2.0.x patch releases if you have not upgraded yet. Ideal for:
 
 - New FileBrowser Quantum installs on v2
 - Production environments requiring stability
@@ -29,9 +29,9 @@ The `stable` and `latest` tags currently track **v2.0.x** (patch releases such a
 
 **v1.5.x** remains available on **`1.5-stable`** for legacy installs only — not recommended for new projects.
 
-### Beta Release (v2.1.x)
+### Beta Release (pre-stable)
 
-The `beta` tag currently tracks **v2.1.x** (for example **v2.1.6-beta**), ahead of **v2.0.x** stable. Ideal for those who:
+The `beta` tag tracks releases **ahead of** current **stable** (preview builds on the next development line). Ideal for those who:
 
 - Don't have a large userbase
 - Want the latest features immediately
@@ -66,13 +66,13 @@ One major difference is the release cadence between the two versions:
 
 ## Major version: v1.5.x vs v2.0.x vs v2.1.x
 
-| | v1.5.x (`1.5-stable`) | v2.0.x (`stable`, `2.0-stable`) | v2.1.x (`beta`, `2.1-beta`) |
+| | v1.5.x (`1.5-stable`) | v2.0.x (`2.0-stable`) | v2.1.x (`stable`, `2.1-stable`, `2-stable`) |
 |---|---|---|---|
-| Release channel | `1.5-stable` only | `stable`, `latest`, `2.0-stable`, `2-stable` | `beta`, `2.1-beta` |
+| Release channel | `1.5-stable` only | `2.0-stable` (previous stable minor) | `stable`, `latest`, `2.1-stable`, `2-stable` |
 | Database | Legacy (`database.db`) | SQLite — `database.sqlite` in Docker; `filebrowser.sqlite` default on standalone | Same as v2.0.x |
-| Getting started docs | Migrate via {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | {{< doclink path="getting-started/docker" text="v2.0.x guides" />}} | Same v2 guides; see {{< doclink path="changelog/beta/" text="beta changelog" />}} for v2.1.x-only features |
-| Upgrade path | Legacy maintenance only | Default for new v2 installs | Move from v2.0.x when you want v2.1.x features |
-| From v1.x | N/A | Follow {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | Migrate to v2.0.x first, then beta if desired |
+| Getting started docs | Migrate via {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | Same v2 guides; pin `2.0-stable` | {{< doclink path="getting-started/docker" text="v2 guides" />}} — see {{< doclink path="changelog/stable/" text="stable changelog" />}} for v2.1.x |
+| Upgrade path | Legacy maintenance only | Stay on v2.0.x until ready to upgrade | Default for new v2 installs |
+| From v1.x | N/A | Follow {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | Follow migration guide, then use `stable` or `2.1-stable` |
 
 ## Feature Differences
 
@@ -103,7 +103,7 @@ Versioning follows [semantic versioning](https://semver.org/) in format and I tr
 </div>
 
 {{% alert context="info" %}}
-Stable and beta tags for the same major.minor line (for example **v2.0.x**) should have the same features and functionality; patch releases may differ slightly. **v2.1.x** beta can include features not yet in **v2.0.x** stable.
+Stable and beta tags for the same major.minor line should have the same features and functionality; patch releases may differ slightly. **Beta** can include features not yet in **stable**.
 {{% /alert %}}
 
 ## Docker Version Tags
@@ -112,21 +112,22 @@ When using Docker, you have access to multiple tag formats for precise version c
 
 ### Tag Formats
 
-- **Release type tags**: `stable`, `beta`, `latest` — `latest` matches **`stable`** (currently v2.0.x). `beta` tracks v2.1.x.
-- **Full version tags**: `2.0.2-stable`, `2.1.6-beta` — pin to an exact release
-- **Major.minor tags**: `2.0-stable`, `2.1-beta` — receive patch updates within that minor line
-- **Major tags**: `2-stable`, `2-beta` — receive updates within that major version (when v2.1.x becomes stable, `2-stable` will move to the new stable minor — plan migrations accordingly)
+- **Release type tags**: `stable`, `beta`, `latest` — `latest` matches **`stable`** (currently v2.1.x). `beta` tracks pre-stable preview builds.
+- **Full version tags**: `2.1.0-stable`, `2.0.2-stable`, and beta tags from [releases](https://github.com/gtsteffaniak/filebrowser/releases) — pin to an exact release
+- **Major.minor tags**: `2.1-stable`, `2.0-stable`, `2.1-beta` — receive patch updates within that minor line
+- **Major tags**: `2-stable`, `2-beta` — `2-stable` tracks the current stable minor (v2.1.x); `2-beta` tracks preview builds on the beta channel
 
 Legacy v1 examples still exist (`1.5-stable`, `1.5.8-stable`, and similar) but v2 tags do **not** include `2.0-preview`.
 
 ### Choosing the Right Tag
 
-- **For production (stay on v2.0.x)**: Use `2.0-stable` or a full tag such as `2.0.2-stable`. Treat `2-stable` as a moving tag that will advance to v2.1.x when that line becomes stable.
-- **For testing v2.1.x**: Use `beta` or `2.1-beta`
-- **For locking a build**: Use a full tag such as `2.0.2-stable` or `2.1.6-beta`
+- **For production (current stable)**: Use `stable`, `2.1-stable`, or `2-stable`, or a full tag such as `2.1.0-stable`
+- **For production (stay on v2.0.x)**: Use `2.0-stable` or a full tag such as `2.0.2-stable`
+- **For preview builds**: Use `beta` or `2-beta` (or a minor beta tag such as `2.1-beta` while that line is still in beta)
+- **For locking a build**: Use a full tag such as `2.1.0-stable` or `2.0.2-stable`
 
 {{% alert context="info" %}}
-All version tags are available for both regular and slim images. For example: `2.0-stable-slim`, `2-stable-slim`, `beta-slim`.
+All version tags are available for both regular and slim images. For example: `2.1-stable-slim`, `2-stable-slim`, `beta-slim`.
 {{% /alert %}}
 
 ## When to Move to Beta Instead of Stable?
