@@ -81,7 +81,7 @@ server:
     # Add your sources here.
   maxArchiveSize: 50 # maxiumum pre-archive size users are allowed to download at once.
 #http:
-#  externalUrl: 'https://<YOUR_IP>:8900' # if you plan to share externally, share links will be generated with this url (v2.x: under http, not server)
+#  externalUrl: 'http://<YOUR_IP>:8900' # if you plan to share externally, share links will be generated with this url (v2.x: under http, not server)
 auth:
   tokenExpirationHours: 2
   methods:
