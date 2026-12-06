@@ -3,7 +3,7 @@ title: "Beta"
 description: "See what changed in beta versions"
 icon: "rocket_launch"
 date: "2026-07-02T23:17:05Z"
-lastmod: "2026-11-23T00:00:00Z"
+lastmod: "2026-11-24T23:25:14Z"
 ---
 
 {{% alert context="info" %}}
@@ -13,6 +13,100 @@ You can also check the releases on [GitHub!](https://github.com/gtsteffaniak/fil
 {{% alert context="warning" %}}
 **v2.0.0** requires a config update and one-time database migration from v1.x. See {{< doclink path="getting-started/v2/migration/" text="Migration guide" />}} and {{< doclink path="getting-started/v2/about/" text="About v2.0.0" />}}.
 {{% /alert %}}
+
+---
+
+## [v2.2.0-beta](https://github.com/gtsteffaniak/filebrowser/releases/tag/v2.2.0-beta)
+
+This release changes a lot about how filebrowser builds, making it much more portable by dropping all cgo code. This wasn't possible until very recently thanks to a lot of work done in the [go-media](https://github.com/gtsteffaniak/go-media) library and a special thanks to [@gen2brain](https://github.com/gen2brain) which has made many pure go code ports recently that helped enable this. 
+
+> [!WARNING]  
+> As always with any major update, its essential that you create a backup of your database (copy the database file from your configured `server.database.path`: `database.sqlite` by default in Docker, `filebrowser.sqlite` by default for standalone installs) somewhere safe before upgrading. If you encounter any issues that require a rollback, please open an issue with details about the issue.
+
+> [!TIP]
+> Many operations have been offloaded from ffmpeg, but an always use ffmpeg option has been added to media settings if you encounter issues. Theres also a regressions report in admin media settings which you can use to provide for issues you encounter.
+
+There is a new `filebrowser-gpu` image which includes all the libraries needed for docker gpu support for nvidia, intel, and AMD. proper documentation on how to use this is not yet available, for now you can reference https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/nvidia/  on how to use it in the meantime.
+
+ **New Features**:
+  - Media enhancements
+    - All server media settings can be managed in settings by admins.
+    - JXL image preview support ([pr #3334](https://github.com/gtsteffaniak/filebrowser/pull/3334)) ([issue #2551](https://github.com/gtsteffaniak/filebrowser/issues/2551))
+    - Transcoding for media playback with quality presets (requires ffmpeg).
+    - Hardware Acceleration device selector (Software / detected GPU devices)
+    - More operations use native api operations rather than ffmpeg, improving performance in many cases. Added temporary config option to force ffmpeg to be used..
+      - HLS keyframe indexes for MP4/MOV/M4V/MKV/WebM are read from the container index with go-media instead of demuxing every packet with ffprobe; ffprobe still runs when go-media cannot read the file or reports a keyframe gap that would rule out stream copy.
+      - HEIC/AVIF rotation (irot) for the ffmpeg decode fallback is read with go-media instead of a full `ffmpeg -f null` decode.
+      - AVIF images get previews through the HEIC preview path (go-media decode, ffmpeg fallback) when HEIC previews are enabled.
+      - WMV/ASF video thumbnails use go-media for WMV3; WMV1/WMV2 still use ffmpeg.
+      - ffmpeg and go-media share one media metadata cache keyed by path, size and modification time, so a probe, duration or subtitle result from either backend is reused by the other.
+      - Preview cache keys use a faster, non-cryptographic xxHash instead of MD5. When upgrading from a version older than v2.2.0, the preview and thumbnail cache is cleared once at startup and previews regenerate on demand. The index database is not affected.
+      - Camera RAW previews use the largest embedded JPEG that fits the decode size limit. Some Nikon NEF files, whose full-size JPEG exceeded the limit, previously showed no preview.
+      - Original-size previews of camera RAW files and other embedded images (JPEG, PNG, WebP) are returned as stored, without decoding, resizing, or re-encoding. Rotated JPEGs are still corrected for orientation.
+      - HEIC/HEIF previews decode at the requested preview size for small and large previews instead of decoding full resolution, and the JPEG is encoded straight from the decoded YCbCr planes, which reduces CPU time and memory.
+      - HEIC/HEIF files with extra bytes after the last valid container box (for example some Samsung files) now decode instead of failing.
+      - HEIC/HEIF previews from the coded decode path convert limited-range YCbCr to full range before JPEG encoding.
+  - Document enhancements
+    - Official Collabora support using WOPI config.
+    - Document previews use a pure-go in-process package (all versions get it now).
+    - Added **Always use office for document previews** option to force OnlyOffice/Collabora.
+    - Office previews can use embedded thumbnail if possible.
+    - Text file previews are more efficient direct creation.
+    - New text preview API (`/api/resources/preview/text`) returns a 16KB text preview for text, Markdown, HTML, CSS, code and RTF files. Markdown and HTML render in the listing as sanitized previews. Previews are not cached on disk. SVG files are served directly as images.
+    - Text previews only render inline on tiles at least 60px wide, so narrower tiles (list, compact, normal) show the file-type icon with a `saved_search` badge instead when popup previews are enabled, and hovering still opens the larger popup preview. Text preview reads are bounded by the preview service's shared image-processor semaphore (`server.numImageProcessors`), and rendered preview HTML is cached in the browser so scrolling and hovering do not re-parse it.
+    - Embedded previews for Krita (`.kra`, [#2431](https://github.com/gtsteffaniak/filebrowser/issues/2431)), OpenRaster (`.ora`), Sketch (`.sketch`), MuseScore (`.mscz`), CBZ (first page), XPS (embedded thumbnail, when present), ODF (`.odt`, `.ods`, `.odp`, `.odg`), and Office Open XML (`.docx`, `.xlsx`, `.pptx`) thumbnails.
+  - Virtual scrolling for large lists: like the main listing, advanced search, file tree, etc. Only render the rows on screen, so very large folders stay responsive, resolving some performance issues ([issue #2879](https://github.com/gtsteffaniak/filebrowser/issues/2879)) ([issue #1773](https://github.com/gtsteffaniak/filebrowser/issues/1773)) ([pr #3320](https://github.com/gtsteffaniak/filebrowser/pull/3320)) ([pr #3326](https://github.com/gtsteffaniak/filebrowser/pull/3326)).
+  - Search and navigation improvements:
+    - Next/previous in a preview follows the results of quick search and advanced search, playback queue also uses if there's media ([pr #3275](https://github.com/gtsteffaniak/filebrowser/pull/3275)).
+    - Closing a preview opened from quick or advanced search returns to the results and scrolls to the item like the normal listing ([pr #3275](https://github.com/gtsteffaniak/filebrowser/pull/3275)).
+    - Advanced search now has almost all the features of the normal listing, including rectangle selection, keyboard navigation, etc ([pr #3299](https://github.com/gtsteffaniak/filebrowser/pull/3299)).
+    - Quick search results use natural ordering.
+    - Optional FTS5 trigram index for faster name search via `server.indexSqlConfig.fts5: true` (default `false`; ~40% slower indexing and ~15% larger index DB). Quick search is debounced and cancels in-flight queries ([pr #3146](https://github.com/gtsteffaniak/filebrowser/pull/3146)) ([issue #3137](https://github.com/gtsteffaniak/filebrowser/issues/3137)).
+    - Type, file, and date filters can run without a search term. There is no minimum query length; results are capped at 5,000 ([pr #3445](https://github.com/gtsteffaniak/filebrowser/pull/3445)).
+    - Listings now are cached (with a cap) allowing a more responsive navigation between folders ([pr #3193](https://github.com/gtsteffaniak/filebrowser/pull/3193)).
+  - File Info is tabbed (details, media, quota, access, checksums). The Media Info tab shows album, lyrics, subtitles, and tags; videos use embedded artwork as poster/session art, and MP4/M4V/MOV tags and cover art are read in the backend. Access rules can be edited from Info ([pr #3364](https://github.com/gtsteffaniak/filebrowser/pull/3364)).
+  - Right-click a breadcrumb for Info, copy page URL, copy WebDAV URL (when enabled), and copy path ([pr #3428](https://github.com/gtsteffaniak/filebrowser/pull/3428)) ([issue #3022](https://github.com/gtsteffaniak/filebrowser/issues/3022)).
+  - Upload prompt shows overall progress for multi-file uploads: files done/total, failures, speed, and time remaining ([pr #3399](https://github.com/gtsteffaniak/filebrowser/pull/3399)) ([issue #3398](https://github.com/gtsteffaniak/filebrowser/issues/3398)) ([issue #2340](https://github.com/gtsteffaniak/filebrowser/issues/2340)).
+  - Upload and download prompts list is reversed ([issue #2998](https://github.com/gtsteffaniak/filebrowser/issues/2998)) ([pr #3328](https://github.com/gtsteffaniak/filebrowser/pull/3328)).
+  - Theme preference is Follow system / Light / Dark. Follow system tracks the OS `prefers-color-scheme` live; legacy boolean `darkMode` still loads ([pr #3297](https://github.com/gtsteffaniak/filebrowser/pull/3297)).
+  - Replaced `indented soft wrap` editor setting by a dropdown with more wrap settings ([issue #3183](https://github.com/gtsteffaniak/filebrowser/issues/3183)) ([pr #3282](https://github.com/gtsteffaniak/filebrowser/pull/3282)).
+  - Option in settings to prefer editor first for HTML files, matching the existing Markdown option ([pr #3431](https://github.com/gtsteffaniak/filebrowser/pull/3431)) ([issue #3363](https://github.com/gtsteffaniak/filebrowser/issues/3363)).
+  - Finnish (Suomi) translation ([pr #3400](https://github.com/gtsteffaniak/filebrowser/pull/3400)).
+  - Specify custom share URI is possible when user account settings are enabled via `userDefaults.Account.allowCustomShareURL: true` (default `false`). default generated hash values for a share will still work after creating a custom one ([pr #3416](https://github.com/gtsteffaniak/filebrowser/pull/3416)) ([pr #3439](https://github.com/gtsteffaniak/filebrowser/pull/3439)) ([issue #841](https://github.com/gtsteffaniak/filebrowser/issues/841)).
+  - Slideshow for images and videos in a folder, with duration, fade, fit/fill, shuffle, loop, Ken Burns, include subfolders (with a max-item cap), fullscreen, filename overlay, and play-videos-to-end ([pr #3445](https://github.com/gtsteffaniak/filebrowser/pull/3445)) ([issue #3339](https://github.com/gtsteffaniak/filebrowser/issues/3339))
+
+ **Notes**:
+ - Core web assets are loaded into memory instead of served from disk.
+ - **Document preview formats:** New in-process support includes **`.azw3`**, **`.chm`**, **`.htm`**, and **`.html`**. However, `.doc` continues to require the office integration for thumbnails. **`.xps`** and **`.cbz`** previews come from embedded images. With **Always use office for document previews** enabled, office files still use the office converter
+ - UPX compression is removed from release builds.
+ - A `filebrowser-gpu` image is published alongside the main and slim images (amd64, hardware-accelerated ffmpeg).
+ - Previews (thumbnails, popup, and text previews) are no longer requested for sources the user does not have view access to.
+ - [docker] new filebrowser-gpu image for docker deployments with gpu devices available. Works for nvidia, AMD, Intel.
+ - [docker] ffmpeg upgraded to version 9.1
+ - [docker] filebrowser minimal image no longer published.
+ - Admin-only Shadow Regressions viewer compares go-media vs ffmpeg preview outcomes during the v2.2.x beta; it is not intended for stable ([pr #3414](https://github.com/gtsteffaniak/filebrowser/pull/3414)).
+
+ **Bug Fixes**:
+ - Closing a video preview from the header bar now stops playback immediately instead of leaving audio running in the background.
+ - Closing a preview no longer navigates back to the same file when a stale "previous item" was remembered from an earlier navigation.
+ - Transcoding recovers from unreliable hardware decoding without discarding the segments already produced: the retry resumes at the encode head with software decode instead of wiping the generation and re-encoding from the start.
+ - The player no longer aborts a segment request after 10 seconds while the transcode producer is repositioning or restarting, which previously surfaced as a 503 and a skipped segment.
+ - getDirectoryPreview no longer requests metadata, so folder previews skip the per-file probe and subtitle scan.
+ - Media probes are cached by file identity and concurrent reads are coalesced, so opening a file no longer triggers repeated ffprobe runs.
+ - Client-initiated stream cancels (seek/navigation) no longer log spurious write-error responses.
+ - Gzipped `.woff` font files are no longer generated without being served; only `.js` and `.woff2` are precompressed.
+ - Album art detection during indexing walks container headers instead of scanning a fixed-size prefix. M4A/MP4 cover art is found wherever `moov` sits in the file, and M4A files without cover art no longer report a preview. MP3 (ID3v2.2-2.4), FLAC and Ogg Vorbis/Opus/FLAC detection now finds art after large frames, padding or long comments, within per-format scan limits (for example, at most 256 KiB of an unsynchronised ID3v2.3 tag is read). Pictures that only link to an image URL are not counted.
+- Ogg/Opus and Vorbis `METADATA_BLOCK_PICTURE` comments now use the same PICTURE parser as FLAC, so cover art with a MIME type or description — including images whose stored height is 0 — is detected, and empty picture data is not.
+ - Text preview tiles no longer show the bottom truncation fade; truncated content is clipped at the tile edge instead.
+ - Text preview tiles lay out at a minimum width and are clipped, instead of wrapping aggressively on narrow tiles.
+ - Queued text preview requests are canceled when their tiles unmount, so scrolling through a folder of text files and then opening another folder no longer delays the new folder's previews.
+ - Removed the stale, unreferenced `backend/internal/web/embed/` build output that was accidentally re-added; the frontend is embedded from `backend/internal/web/dist/` as before.
+ - Advanced search no longer loses the previously selected sorting ([pr #3275](https://github.com/gtsteffaniak/filebrowser/pull/3275))
+ - Context menu in iOS don't opening in Advanced Search ([issue #2776](https://github.com/gtsteffaniak/filebrowser/issues/2776)) ([pr #3299](https://github.com/gtsteffaniak/filebrowser/pull/3299))
+ - Improved mobile layout of inputs in search filters.
+ - Doing actions in the main list/adv search, like move, copy, delete, or create a new file no longer reloads the entire listing, now updates in place and doesn't lost the position you were browsing at ([pr #3193](https://github.com/gtsteffaniak/filebrowser/pull/3193)).
+ - Uploading lot of files freezing the UI for a few seconds ([pr #3321](https://github.com/gtsteffaniak/filebrowser/pull/3321)).
+ - Directory uploads are prioritized, and files wait until their parent is ready ([pr #3221](https://github.com/gtsteffaniak/filebrowser/pull/3221)).
 
 ---
 
