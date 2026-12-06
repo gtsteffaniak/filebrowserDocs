@@ -21,7 +21,7 @@ You can also check the releases on [GitHub!](https://github.com/gtsteffaniak/fil
 This release changes a lot about how filebrowser builds, making it much more portable by dropping all cgo code. This wasn't possible until very recently thanks to a lot of work done in the [go-media](https://github.com/gtsteffaniak/go-media) library and a special thanks to [@gen2brain](https://github.com/gen2brain) which has made many pure go code ports recently that helped enable this. 
 
 > [!WARNING]  
-> As always with any major update, its essential that you create a backup of your database (copy the database.sqlite file somewhere safe) before upgrading. If you encounter any issues that require a rollback, please open an issue with details about the issue.
+> As always with any major update, its essential that you create a backup of your database (copy the database file from your configured `server.database.path`: `database.sqlite` by default in Docker, `filebrowser.sqlite` by default for standalone installs) somewhere safe before upgrading. If you encounter any issues that require a rollback, please open an issue with details about the issue.
 
 > [!TIP]
 > Many operations have been offloaded from ffmpeg, but an always use ffmpeg option has been added to media settings if you encounter issues. Theres also a regressions report in admin media settings which you can use to provide for issues you encounter.
