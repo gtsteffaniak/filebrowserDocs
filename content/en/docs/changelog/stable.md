@@ -3,12 +3,100 @@ title: "Stable"
 description: "See what changed in stable versions"
 icon: "api"
 date: "2026-07-02T23:17:05Z"
-lastmod: "2026-10-26T00:00:00Z"
+lastmod: "2026-11-24T00:00:00Z"
 ---
 
 {{% alert context="info" %}}
 You can also check the releases on [GitHub!](https://github.com/gtsteffaniak/filebrowser/releases)
 {{% /alert %}}
+
+---
+
+## [v2.1.0-stable](https://github.com/gtsteffaniak/filebrowser/releases/tag/v2.1.0-stable)
+
+> [!TIP]
+> Check out the [analytics dashboard](https://dashboard.filebrowserquantum.com/)! You can help contribute to the dashboard by enabling analytics in `Settings > System & Admin` 
+
+ **Security**:
+  - **[High]** Archive extraction now bounds symlink target resolution under the extract destination and rejects absolute or `..` link text, including chained symlinks created during the same extract. This closes a follow-up escape path related to [GHSA-jg32-ppcc-ph62](https://github.com/advisories/GHSA-jg32-ppcc-ph62) ([#3404](https://github.com/gtsteffaniak/filebrowser/pull/3404), [#3384](https://github.com/gtsteffaniak/filebrowser/pull/3384)).
+   - [High] Server-side archive create (`POST /api/resources/archive`) now resolves the full destination path for writes via symlink-scoped mutation resolution, closing arbitrary host file overwrite through an in-scope symlink leaf (GHSA-jg32-ppcc-ph62) reporter [@manus-use](https://github.com/manus-use)
+   - [Moderate] `GET /api/media/subtitles` no longer follows symlink external subtitle sidecars beside the video file, and public share requests resolve sidecar paths under the share prefix before read (GHSA-hfvf-2639-p2mq) reporter [@manus-use](https://github.com/manus-use)
+   - [Moderate] Directory motion-preview now resolves symlinked children within the caller's scope, closing the incomplete GHSA-g2q5 remediation path through `getDirectoryPreview` (GHSA-2546-vf4j-vh9v) reporter [@manus-use](https://github.com/manus-use)
+   - [Moderate] RealPathCache entries for affected index paths are invalidated after symlink-scoped mutations so stale resolved paths cannot bypass containment on subsequent create, write, delete, or move operations.
+   - [Moderate] File watcher, download, view, upload, copy, and WebDAV now enforce per-path access rules on symlink-resolved targets, so DENY rules and scope boundaries cannot be bypassed via a link inside an allowed folder (GHSA-823x-gh7f-grmf) reporters [@ch4rlesexe](https://github.com/ch4rlesexe) [@manus-use](https://github.com/manus-use) [@zohuyhieuzo03](https://github.com/zohuyhieuzo03) [@c3p31113](https://github.com/c3p31113)
+
+ **New Features**:
+  - Added Storage Quotas
+   - configurable by folder, source, user, and share.
+   - Administrators can create, edit, view, and delete folder quotas through the interface.
+   - Quota information now appears in source views, share details, sidebar progress bars, and folder prompts.
+ - Enhancements to the editor ([pr #2714](https://github.com/gtsteffaniak/filebrowser/pull/2714)):
+   - Added a floating button to open a resizable split view with live editing for markdown files, the scrolling is synced in both sides and scrolling in single-view modes (the viewer and editor in non-split) now also tries to sync with each other so you don't lose context easily.
+   - Added a toolbar: This toolbar is present on all the files.
+     - JSON files have a button to toggle between formatted and minified versions ([pr #2854](https://github.com/gtsteffaniak/filebrowser/pull/2854)) ([issue #2566](https://github.com/gtsteffaniak/filebrowser/issues/2566)).
+     - Markdown files have a richer toolbar with lots of quick actions, for example you can now browse, navigate and insert images more easily from your current source.
+   - Added a prompt to configure some editor settings in UI, that prompt is accessible via the toolbar in the three-dots menu, there you can configure things like:
+     - Word wrap, keybinds, autocompletion, scrollbar, etc.
+   - The markdown viewer now supports rendering LaTeX Math and Chemistry formulas.
+   - Improved and fixed some styles that weren't following the app light/dark theme ([pr #2949](https://github.com/gtsteffaniak/filebrowser/pull/2949)).
+ - Proxy auth group support: `groupsClaim`, `adminGroup`, and `userGroups` now control role-based access when the proxy sends a group/role header ([issue #2755](https://github.com/gtsteffaniak/filebrowser/issues/2755)). Admin is determined by `adminGroup` only.
+ - Support for `.elrc` (word-by-word lyrics), `.vtt`, `.srt` sidecar files for lyrics in audio files in the media player. ([pr #2838](https://github.com/gtsteffaniak/filebrowser/pull/2838))
+ - Added setting to configure the placement of the prompts close button in profile settings ([pr #2853](https://github.com/gtsteffaniak/filebrowser/pull/2853)) ([issue #2595](https://github.com/gtsteffaniak/filebrowser/issues/2595)).
+ - Added "New file templates". You can now add and configure pre-defined filenames + extension for the creation of new files in the context menu on profile settings! ([pr #2881](https://github.com/gtsteffaniak/filebrowser/pull/2881)) ([issue #1239](https://github.com/gtsteffaniak/filebrowser/issues/1239)).
+ - sidebar links can be bulk edited as yaml ([issue #1963](https://github.com/gtsteffaniak/filebrowser/issues/1963)) (settings > user management)
+ - admins can customize more defaults:
+   - share creation defaults and enforcements ([issue #1692](https://github.com/gtsteffaniak/filebrowser/issues/1692)) ([issue #2434](https://github.com/gtsteffaniak/filebrowser/issues/2434)) ([issue #2279](https://github.com/gtsteffaniak/filebrowser/issues/2279)) ([issue #2812](https://github.com/gtsteffaniak/filebrowser/issues/2812)) (settings > share management)
+   - sidebar link defaults and enforcements ([issue #2561](https://github.com/gtsteffaniak/filebrowser/issues/2561)) (settings > user management)
+   - tool defaults and enforcement (settings > user management)
+ - Sort header in file listings inside prompts like move/copy/quick jump, is now sticky. Also added a button to show a search input and filter the items of the current listing ([pr #3028](https://github.com/gtsteffaniak/filebrowser/pull/3028)).
+ - Quick jump now scrolls and highlights the current item you are previewing ([pr #3028](https://github.com/gtsteffaniak/filebrowser/pull/3028)).
+ - When hovering `date` and `name` in the listings, will show up the formatted/raw date (the inverse of what you have configured to display) and the full filename ([pr #3028](https://github.com/gtsteffaniak/filebrowser/pull/3028)) ([issue #2623](https://github.com/gtsteffaniak/filebrowser/issues/2623)).
+ - User groups can now be managed from the WebUI under `User Management` -> `Groups` and when editing a user ([pr #2983](https://github.com/gtsteffaniak/filebrowser/pull/2983)) ([pr #3040](https://github.com/gtsteffaniak/filebrowser/pull/3040)).
+ - feat(cache): add server.cacheDirMaxSizeMB to cap the preview cache size ([pr #3314](https://github.com/gtsteffaniak/filebrowser/pull/3314))
+ - Square image previews: avoid the full-resolution crop copy in imaging.Fill ([pr #3340](https://github.com/gtsteffaniak/filebrowser/pull/3340))
+ - feat(search): sidebar File actions and close button in advanced search ([pr #3303](https://github.com/gtsteffaniak/filebrowser/pull/3303)) ([issue #2479](https://github.com/gtsteffaniak/filebrowser/issues/2479)) ([pr #3303](https://github.com/gtsteffaniak/filebrowser/pull/3303))
+ - chunked uploads for large files like rclone `--owncloud-chunk-size` ([pr #3112](https://github.com/gtsteffaniak/filebrowser/pull/3112)) [@paoValle](https://github.com/paoValle)
+ - File tree sorting is now alphabetical with pinned indicators ([pr #3154](https://github.com/gtsteffaniak/filebrowser/pull/3154)) [@Kurami32](https://github.com/Kurami32)
+ - User and group picker with partial, case-insensitive search when creating access rules ([issue #3085](https://github.com/gtsteffaniak/filebrowser/issues/3085)), assigning groups on user edit, and choosing members on group edit.
+ - New `PUT /api/access/user-groups` endpoint that atomically replaces a user's group memberships.
+ - feat(search): configure the advanced search result limit ([pr #3058](https://github.com/gtsteffaniak/filebrowser/pull/3058)) [@beemines](https://github.com/beemines)
+ - feat(listing): add sortable Date added and Type columns ([pr #3052](https://github.com/gtsteffaniak/filebrowser/pull/3052)) [@dweebzxx](https://github.com/dweebzxx)
+ - feat(archive): suggest and preview ZIP filename encodings ([pr #3024](https://github.com/gtsteffaniak/filebrowser/pull/3024)) [@AnaTofuZ](https://github.com/AnaTofuZ)
+ 
+ **Notes**:
+ - Markdown math rendering now uses Temml (MathML) instead of KaTeX; frontend and backend dependencies updated ([pr #3241](https://github.com/gtsteffaniak/filebrowser/pull/3241))
+ - WebDAV upload handling hardening ([pr #3151](https://github.com/gtsteffaniak/filebrowser/pull/3151))
+ - Listing highlight now follows the item shown by next/previous navigation ([pr #3156](https://github.com/gtsteffaniak/filebrowser/pull/3156)) [@Kurami32](https://github.com/Kurami32)
+ - Updated frontend dependencies ([pr #3228](https://github.com/gtsteffaniak/filebrowser/pull/3228)) [@Kurami32](https://github.com/Kurami32)
+ - Dev: fixed vite warnings and dev-server origin restriction ([pr #3155](https://github.com/gtsteffaniak/filebrowser/pull/3155)) [@Kurami32](https://github.com/Kurami32), updated linting and tests on macOS ([pr #3231](https://github.com/gtsteffaniak/filebrowser/pull/3231)), fixed markdown screenshot tests ([pr #3171](https://github.com/gtsteffaniak/filebrowser/pull/3171))
+ - Removed "Editor quick save" setting (`userDefaults.fileViewer.quickSave`), the save button is now always present in the editor toolbar. ([pr #3122](https://github.com/gtsteffaniak/filebrowser/pull/3122))
+ - add Basque (eu) translation and fix Spanish (es) strings ([pr #3118](https://github.com/gtsteffaniak/filebrowser/pull/3118))
+ - Group API breaking changes: `POST /api/access` returns 400 when `ruleCategory=group` names a nonexistent group or `ruleCategory=user` names a nonexistent user, group endpoints return 400/409 instead of 500 for client errors, and `PUT /api/access/group` accepts a `create` flag and returns `unknownMembers`. Existing database records are unaffected; no migration is required.
+ - Add soft wrap option to the editor config ([pr #3063](https://github.com/gtsteffaniak/filebrowser/pull/3063))
+ - add better screenshot view handling ([pr #3059](https://github.com/gtsteffaniak/filebrowser/pull/3059))
+ - Update nl.json ([pr #3089](https://github.com/gtsteffaniak/filebrowser/pull/3089)) [@Stephan-P](https://github.com/Stephan-P)
+ - update german translations ([pr #3062](https://github.com/gtsteffaniak/filebrowser/pull/3062)) [@fehnomenal](https://github.com/fehnomenal)
+ - Update dev dependencies, add biome, fix types and linting ([pr #3075](https://github.com/gtsteffaniak/filebrowser/pull/3075)) [@Kurami32](https://github.com/Kurami32)
+ - Moved `auth.adminUsername` and `auth.adminPassword` to `auth.methods.password` (legacy top-level keys are migrated automatically on load).
+ - An Admin can remove a `defautlEnabled` source for a user and it will remove removed until an admin adds it back.
+ - Enhancements to cross-source copy/move permissions and behavior.
+ - Improved resume upload behavior.
+ - Play/pause on videos in mobile now is toggled by the button in the middle rather than the whole container ([pr #2828](https://github.com/gtsteffaniak/filebrowser/pull/2828)).
+ - improved video thumbnail generation speed and efficiency.
+ - Added icons based on extension to the upload prompt and new file/folder/rename prompts ([pr #2881](https://github.com/gtsteffaniak/filebrowser/pull/2881)).
+ - Profile settings show minimal options by default. Full advanced profile settings can be shown by default by enabling `account.showAdvancedProfile`.
+ - sidebar links/navigation is button group toggle for clearer visibility
+ - Pop-up preview has 200ms debounce delay so it doesn't flash from moving the cursor across files quickly.
+ - Polished a bit some styles across various places of the UI ([pr #3019](https://github.com/gtsteffaniak/filebrowser/pull/3019)) ([pr #3028](https://github.com/gtsteffaniak/filebrowser/pull/3028)).
+ - Moved `Access Management` under `User Management` in the UI ([pr #3040](https://github.com/gtsteffaniak/filebrowser/pull/3040)).
+ - improved developer experience with native vue webhook reloads.
+ - improved ffmpeg handling and concurrency via library upgrades
+
+ **Upgrade notes** (Unix socket listeners):
+ - If you listen on a filesystem `http.socket` with `http.trustProxyHeaders: true`, set `http.unixSocketTrustedUIDs` and/or `http.unixSocketTrustedGIDs` to the UID/GID(s) from Linux peer credentials (`SO_PEERCRED`) that may set `X-Forwarded-*`. A GID allowlist trusts every peer with that GID (for example when the proxy and FileBrowser share a group), not only one process. If you relied on empty allowlists before, set `http.unixSocketTrustAllLocalPeers: true` (a warning is logged).
+ - Default `http.socketFileMode` is `0660`; use optional `http.socketGroup` when the proxy runs as another user in the same group.
+
+ **Bug Fixes**: See [v2.1.x version changelogs](https://github.com/gtsteffaniak/filebrowser/blob/main/CHANGELOG.md) for your specific bug, too many to list here.
 
 ---
 

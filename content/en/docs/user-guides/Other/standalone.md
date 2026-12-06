@@ -79,8 +79,9 @@ server:
     - path: "/home/filebrowser" # mount the docker home folder for convenience
       name: Backend
     # Add your sources here.
-  #externalUrl: 'https://<YOUR_IP>:8900' # if you plan to share externally, share links will be generated with this url
   maxArchiveSize: 50 # maxiumum pre-archive size users are allowed to download at once.
+#http:
+#  externalUrl: 'http://<YOUR_IP>:8900' # if you plan to share externally, share links will be generated with this url (v2.x: under http, not server)
 auth:
   tokenExpirationHours: 2
   methods:

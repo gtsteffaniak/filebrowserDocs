@@ -19,9 +19,9 @@ FileBrowser Quantum comes with two release channels (**stable** and **beta**) ac
 
 ## Release Types
 
-### Stable Release (v2.0.x)
+### Stable Release (v2.1.x)
 
-The `stable` and `latest` tags currently track **v2.0.x** (patch releases such as **v2.0.2-stable**). For production on the v2.0.x line, pin **`2.0-stable`** (or a full tag such as **`2.0.2-stable`**). The **`2-stable`** major tag moves to the next stable minor when v2.1.x ships — use it only if you intend to follow that upgrade. Ideal for:
+The `stable` and `latest` tags currently track **v2.1.x** (for example **v2.1.0-stable**). For production on the v2.1.x line, pin **`2.1-stable`** (or a full tag such as **`2.1.0-stable`**). The **`2-stable`** major tag tracks the current stable minor on v2 (now **v2.1.x**). **`2.0-stable`** remains on v2.0.x patch releases if you have not upgraded yet. Ideal for:
 
 - New FileBrowser Quantum installs on v2
 - Production environments requiring stability
@@ -66,13 +66,13 @@ One major difference is the release cadence between the two versions:
 
 ## Major version: v1.5.x vs v2.0.x vs v2.1.x
 
-| | v1.5.x (`1.5-stable`) | v2.0.x (`stable`, `2.0-stable`) | v2.1.x (`beta`, `2.1-beta`) |
+| | v1.5.x (`1.5-stable`) | v2.0.x (`2.0-stable`) | v2.1.x (`stable`, `2.1-stable`, `2-stable`) |
 |---|---|---|---|
-| Release channel | `1.5-stable` only | `stable`, `latest`, `2.0-stable`, `2-stable` | `beta`, `2.1-beta` |
+| Release channel | `1.5-stable` only | `2.0-stable` (previous stable minor) | `stable`, `latest`, `2.1-stable`, `2-stable` |
 | Database | Legacy (`database.db`) | SQLite — `database.sqlite` in Docker; `filebrowser.sqlite` default on standalone | Same as v2.0.x |
-| Getting started docs | Migrate via {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | {{< doclink path="getting-started/docker" text="v2.0.x guides" />}} | Same v2 guides; see {{< doclink path="changelog/beta/" text="beta changelog" />}} for v2.1.x-only features |
-| Upgrade path | Legacy maintenance only | Default for new v2 installs | Move from v2.0.x when you want v2.1.x features |
-| From v1.x | N/A | Follow {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | Migrate to v2.0.x first, then beta if desired |
+| Getting started docs | Migrate via {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | Same v2 guides; pin `2.0-stable` | {{< doclink path="getting-started/docker" text="v2 guides" />}} — see {{< doclink path="changelog/stable/" text="stable changelog" />}} for v2.1.x |
+| Upgrade path | Legacy maintenance only | Stay on v2.0.x until ready to upgrade | Default for new v2 installs |
+| From v1.x | N/A | Follow {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} | Follow migration guide, then use `stable` or `2.1-stable` |
 
 ## Feature Differences
 
@@ -103,7 +103,7 @@ Versioning follows [semantic versioning](https://semver.org/) in format and I tr
 </div>
 
 {{% alert context="info" %}}
-Stable and beta tags for the same major.minor line (for example **v2.0.x**) should have the same features and functionality; patch releases may differ slightly. **v2.1.x** beta can include features not yet in **v2.0.x** stable.
+Stable and beta tags for the same major.minor line should have the same features and functionality; patch releases may differ slightly. **Beta** can include features not yet in **stable**.
 {{% /alert %}}
 
 ## Docker Version Tags
@@ -126,7 +126,7 @@ Legacy v1 examples still exist (`1.5-stable`, `1.5.8-stable`, and similar) but v
 - **For locking a build**: Use a full tag such as `2.0.2-stable` or `2.2.0-beta`
 
 {{% alert context="info" %}}
-All version tags are available for both regular and slim images. For example: `2.0-stable-slim`, `2-stable-slim`, `beta-slim`.
+All version tags are available for both regular and slim images. For example: `2.1-stable-slim`, `2-stable-slim`, `beta-slim`.
 {{% /alert %}}
 
 ## When to Move to Beta Instead of Stable?
