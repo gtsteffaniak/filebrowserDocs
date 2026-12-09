@@ -59,6 +59,15 @@ jobs:
         with:
           path: './dist'
 
+      # actions/deploy-pages lists artifacts exactly once, with no retry.
+      # The artifact service can lag a beat behind the upload finishing,
+      # so the deploy step can observe zero artifacts in this run and fail
+      # with: No artifacts named "github-pages" were found for this workflow run.
+      # Give the listing time to catch up before deploying. Re-running the
+      # failed job also works, since by then the artifact is visible.
+      - name: Wait for artifact to become visible
+        run: sleep 15
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
