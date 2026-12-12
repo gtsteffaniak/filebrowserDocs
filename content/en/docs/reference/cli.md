@@ -3,7 +3,7 @@ title: "CLI Commands"
 description: "Command-line interface reference"
 icon: "terminal"
 date: "2025-10-08T14:59:30Z"
-lastmod: "2026-10-03T15:00:00Z"
+lastmod: "2026-12-04T00:00:00Z"
 ---
 
 {{% alert context="warning" %}}
@@ -135,6 +135,35 @@ Promote an existing user to admin without changing their password:
 ```bash
 ./filebrowser set -u username,password [-a] [-c config.yaml]
 ```
+
+### Source Access
+
+`user scope` commands were added in **v2.2.1**.
+
+Grant a user access to a source, or change an existing grant:
+
+```bash
+./filebrowser user scope set alice --source Media --scope /shows --permissions view,download -c config.yaml
+```
+
+Revoke access to a source:
+
+```bash
+./filebrowser user scope remove alice --source Media -c config.yaml
+```
+
+List the sources a user can access:
+
+```bash
+./filebrowser user scope list alice -c config.yaml
+```
+
+```
+SOURCE  SCOPE   PERMISSIONS
+Media   /shows  view,download
+```
+
+These commands apply the same checks as editing the user's sources in the UI. A new grant uses the source's `defaultUserScope` and the default source permissions (full permissions for admins), and enforced source permissions still apply. A `defaultEnabled` source removed with `user scope remove` is not added back on the next start. A user's last source cannot be removed.
 
 ### Access Rule Management
 
@@ -370,6 +399,51 @@ Grant admin permissions without changing the password.
 **Example**:
 ```bash
 ./filebrowser user promote joe -c config.yaml
+```
+
+### filebrowser user scope set
+
+Grant a user access to a source, or change an existing grant. Options left out keep the existing grant's value.
+
+**Syntax**:
+```bash
+./filebrowser user scope set <username> -s <source> [--scope <folder>] [-p <permissions>] [-c config.yaml]
+```
+
+**Options**:
+- `-s` / `--source` - Source name or path from config (required)
+- `--scope` - Folder within the source the user is limited to (default: the existing grant's folder, or the source's `defaultUserScope` for a new grant)
+- `-p` / `--permissions` - Comma-separated permissions: `view`, `download`, `modify`, `create`, `delete`, or `none` (default: the existing grant's permissions, or the source defaults for a new grant)
+- `-c` / `--config` - Config file path
+
+**Examples**:
+```bash
+# Grant access with the source defaults
+./filebrowser user scope set alice -s Media -c config.yaml
+
+# Limit to a folder, read-only
+./filebrowser user scope set alice -s Media --scope /shows -p view,download -c config.yaml
+
+# Keep the grant but deny every operation
+./filebrowser user scope set alice -s Media -p none -c config.yaml
+```
+
+### filebrowser user scope remove
+
+Revoke a user's access to a source.
+
+**Syntax**:
+```bash
+./filebrowser user scope remove <username> -s <source> [-c config.yaml]
+```
+
+### filebrowser user scope list
+
+List the sources a user can access, with the scope and permissions of each.
+
+**Syntax**:
+```bash
+./filebrowser user scope list <username> [-c config.yaml]
 ```
 
 ### filebrowser set (deprecated user syntax)
