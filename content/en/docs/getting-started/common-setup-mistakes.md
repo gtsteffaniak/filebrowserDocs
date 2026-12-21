@@ -1,13 +1,13 @@
 ---
 title: "Common setup mistakes"
-description: "Symptoms, log lines, and fixes for fresh FileBrowser v2.0.x installs"
+description: "Symptoms, log lines, and fixes for fresh FileBrowser v2.1.x (stable) installs"
 icon: "build"
 date: "2026-10-30T00:00:00Z"
-lastmod: "2026-10-30T00:00:00Z"
+lastmod: "2026-12-21T00:00:00Z"
 order: 8
 ---
 
-Use this page when a new **v2.0.x (stable)** install misbehaves. For upgrades from v1.x, also see {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} and {{< doclink path="getting-started/Migration/troubleshooting/" text="migration troubleshooting" />}}.
+Use this page when a new **v2.1.x (stable)** install misbehaves. For upgrades from v1.x, also see {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} and {{< doclink path="getting-started/Migration/troubleshooting/" text="migration troubleshooting" />}}.
 
 ## `config.yaml` became a directory (Docker)
 
