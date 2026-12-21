@@ -3,12 +3,12 @@ title: "Getting Started"
 description: "Quick start guides for all platforms"
 icon: "rocket_launch"
 date: "2025-10-08T14:59:30Z"
-lastmod: "2026-10-30T00:00:00Z"
+lastmod: "2026-12-21T00:00:00Z"
 order: 1
 ---
 
 {{% alert context="info" %}}
-**Documentation versions:** Getting started guides target **v2.0.x (stable)** by default. **v2.1.x** features ship on the `beta` channel — see {{< doclink path="getting-started/version/" text="Which version should I use?" />}}.
+**Documentation versions:** Getting started guides target **v2.1.x (stable)** by default. **v2.2.x** features ship on the `beta` channel — see {{< doclink path="getting-started/version/" text="Which version should I use?" />}}.
 {{% /alert %}}
 
 ## Quick start (Docker)
@@ -57,7 +57,7 @@ Stuck? See {{< doclink path="getting-started/common-setup-mistakes/" text="Commo
 {{% alert context="warning" %}}
 **Upgrading to v2.0.x from v1.x?**
 
-v2.0.x requires a config update and a one-time database migration from the legacy format. Back up `database.db`, then follow the {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing your image tag to `stable` or `2.0-stable`.
+v2.0.x requires a config update and a one-time database migration from the legacy format. Back up `database.db`, then follow the {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing your image tag to `stable` or `2.1-stable` (current v2.1.x stable).
 {{% /alert %}}
 
 ## Guides in this section

@@ -1,23 +1,23 @@
 ---
 title: "Docker (v2.0.0)"
-description: "Get started with FileBrowser v2.0.x (stable) using Docker"
+description: "Get started with FileBrowser v2.1.x (stable) using Docker"
 icon: "deployed_code"
 date: "2025-10-08T14:59:30Z"
-lastmod: "2026-10-30T00:00:00Z"
+lastmod: "2026-12-21T00:00:00Z"
 order: 1
 ---
 
 {{% alert context="info" %}}
-**This guide is for v2.0.x (stable).** It uses the `stable` or `2.0-stable` Docker image and a SQLite database. The image default file is `database.sqlite` (see [Database Location](#database-location)). For **v2.1.x** previews, use the `beta` or `2.1-beta` tag instead — see {{< doclink path="getting-started/version/" text="release channels" />}}.
+**This guide is for v2.1.x (stable).** It uses the `stable` or `2.1-stable` Docker image and a SQLite database. The image default file is `database.sqlite` (see [Database Location](#database-location)). For **v2.2.x** previews, use the `beta` or `2.2-beta` tag instead — see {{< doclink path="getting-started/version/" text="release channels" />}}.
 {{% /alert %}}
 
 {{% alert context="warning" %}}
 **Upgrading from v1.x?**
 
-v2.0.x uses a **new database format** and requires a one-time migration. Use a **directory mount** (`./data:/home/filebrowser/data`) rather than a single database file mount. On the **first v2 start**, set `server.database.migrateFrom` (or `migrateFrom: "default"` when migrating from legacy `FILEBROWSER_DATABASE`) so the old BoltDB is imported — `FILEBROWSER_DATABASE_PATH` alone only selects the SQLite file and does not migrate v1 data. See the {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing your image tag to `stable` or `2.0-stable`.
+v2.0.x uses a **new database format** and requires a one-time migration. Use a **directory mount** (`./data:/home/filebrowser/data`) rather than a single database file mount. On the **first v2 start**, set `server.database.migrateFrom` (or `migrateFrom: "default"` when migrating from legacy `FILEBROWSER_DATABASE`) so the old BoltDB is imported — `FILEBROWSER_DATABASE_PATH` alone only selects the SQLite file and does not migrate v1 data. See the {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing your image tag to `stable` or `2.1-stable`.
 {{% /alert %}}
 
-The fastest way to get started with FileBrowser Quantum **v2.0.x (stable)**.
+The fastest way to get started with FileBrowser Quantum **v2.1.x (stable)**.
 
 ## Available Images
 
@@ -33,7 +33,7 @@ Images from Docker Hub (`gtstef/filebrowser`) and GitHub Container Registry (`gh
 Slim images are much smaller because they omit FFmpeg and bundled document preview. Learn more about versions and tags {{< doclink path="getting-started/version#docker-version-tags" text="here." />}}
 
 {{% alert context="info" %}}
-To pin a specific v2.0.x release instead of tracking the latest stable, use a version tag such as `2.0-stable` or `2.0.2-stable`. For v2.1.x previews, use `2.1-beta` or a full beta tag from [GitHub releases](https://github.com/gtsteffaniak/filebrowser/releases).
+To pin a specific v2.1.x release instead of tracking the latest stable, use a version tag such as `2.1-stable` or `2.1.0-stable`. To remain on v2.0.x, use `2.0-stable` or `2.0.2-stable`. For v2.2.x previews, use `2.2-beta` or a full beta tag from [GitHub releases](https://github.com/gtsteffaniak/filebrowser/releases).
 {{% /alert %}}
 
 ## Quick Try
