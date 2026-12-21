@@ -3,7 +3,7 @@ title: "Configuration"
 description: "Configure OnlyOffice integration"
 icon: "settings"
 date: "2025-10-08T14:59:30Z"
-lastmod: "2026-08-07T19:41:04Z"
+lastmod: "2026-12-21T14:36:00Z"
 ---
 
 Configure OnlyOffice Document Server for document editing.
@@ -19,7 +19,7 @@ Use a **data directory mount** (`./data:/home/filebrowser/data`) instead of bind
 <div class="pattern-card">
 
 {{% alert context="info" %}}
-OnlyOffice is currently the only supported office integration. Collabora support is planned for the future.
+OnlyOffice and Collabora Online are both supported office integrations. Collabora Online is available in **v2.2.0+**.
 {{% /alert %}}
 
 ```yaml
@@ -28,6 +28,26 @@ integrations:
     url: "http://onlyoffice:80"
     secret: "your_secret_here"
 ```
+
+</div>
+
+## Collabora Online (v2.2.0+)
+
+Configure `integrations.office` with `product: collabora` to open documents in Collabora Online over WOPI instead of OnlyOffice.
+
+<div class="pattern-card">
+
+```yaml
+integrations:
+  office:
+    url: "https://collabora.example.com"  # Collabora Online URL (must be reachable from the browser)
+    product: collabora
+    tokenExpirationHours: 10              # optional; editing session lifetime in hours (default: 10)
+```
+
+- **`secret`** is not used for Collabora (OnlyOffice only). Editing sessions are signed with a key derived from `auth.key`.
+- On Collabora, add FileBrowser's host to the **`storage.wopi.host`** allow-list so Collabora trusts WOPI requests from FileBrowser.
+- Use `http.externalUrl` / `http.internalUrl` the same way as for OnlyOffice so Collabora can reach FileBrowser for file download and save callbacks.
 
 </div>
 
