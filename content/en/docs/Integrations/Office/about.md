@@ -3,13 +3,13 @@ title: "About"
 description: "Overview of office integration features"
 icon: "info"
 date: "2025-10-08T14:59:30Z"
-lastmod: "2026-10-03T16:40:00Z"
+lastmod: "2026-12-21T14:36:00Z"
 ---
 
 Overview of office document preview and editing capabilities.
 
 {{% alert context="info" %}}
-OnlyOffice is currently the only supported office integration. Collabora support is planned for the future.
+OnlyOffice and Collabora Online are both supported office integrations. Collabora Online is available in **v2.2.0+**.
 {{% /alert %}}
 
 ## Overview

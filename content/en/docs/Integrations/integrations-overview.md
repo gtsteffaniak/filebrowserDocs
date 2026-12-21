@@ -3,7 +3,7 @@ title: "Integrations Overview"
 description: "Enable media and office document features"
 icon: "extension"
 date: "2025-10-08T14:59:30Z"
-lastmod: "2026-01-30T13:20:14Z"
+lastmod: "2026-12-21T14:36:00Z"
 ---
 
 Extend FileBrowser with powerful integrations for media and documents.
@@ -20,7 +20,7 @@ FFmpeg-based media processing for video thumbnails and subtitle extraction.
 OnlyOffice Document Server integration for document preview and editing.
 
 {{% alert context="info" %}}
-OnlyOffice is currently the only supported office integration. Collabora support is planned for the future.
+OnlyOffice and Collabora Online are both supported office integrations. Collabora Online is available in **v2.2.0+**.
 {{% /alert %}}
 
 - {{< doclink path="integrations/office/about/" text="About" />}} - Overview and features
