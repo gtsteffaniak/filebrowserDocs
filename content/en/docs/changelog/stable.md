@@ -3,12 +3,43 @@ title: "Stable"
 description: "See what changed in stable versions"
 icon: "api"
 date: "2026-07-02T23:17:05Z"
-lastmod: "2026-11-24T00:00:00Z"
+lastmod: "2026-12-21T00:00:00Z"
 ---
 
 {{% alert context="info" %}}
 You can also check the releases on [GitHub!](https://github.com/gtsteffaniak/filebrowser/releases)
 {{% /alert %}}
+
+---
+
+## [v2.1.1-stable](https://github.com/gtsteffaniak/filebrowser/releases/tag/v2.1.1-stable)
+
+ **Security**:
+ - [Moderate] SSO, LDAP, JWT and proxy logins now check the account's login method before syncing admin rights, so a rejected login can no longer change a password account's admin flag (GHSA-fq48-f3rg-3wh7) ([#3547](https://github.com/gtsteffaniak/filebrowser/pull/3547))
+ - [Moderate] Search results now evaluate access rules against the indexed file or directory path, so scoped users no longer see denied items (GHSA-gmpm-w684-9jp8) ([#3548](https://github.com/gtsteffaniak/filebrowser/pull/3548))
+ - [Moderate] Upload-only shares no longer list their contents through the public items route (GHSA-fxmc-p684-h63x) ([#3641](https://github.com/gtsteffaniak/filebrowser/pull/3641))
+ - [Moderate] Share creation and updates now require create permission for upload shares and modify permission for the replace-existing-files option on the source (GHSA-m3h3-pj4j-8c6f) ([#3643](https://github.com/gtsteffaniak/filebrowser/pull/3643))
+ - [Moderate] Share links now follow the owner's current permissions: download, create, modify or delete rights the owner no longer has are refused, and shares outside the owner's current scope stop working (GHSA-whwr-fggp-56fw) ([#3643](https://github.com/gtsteffaniak/filebrowser/pull/3643))
+ - [Moderate] Public shares are disabled when expired (including kept-after-expiration), when the owner cannot be resolved, lacks share permission, or no longer has access to the shared path; owners and admins can still manage them (GHSA-4xvx-22j8-h768) ([#3644](https://github.com/gtsteffaniak/filebrowser/pull/3644))
+ - [Moderate] Search, the size viewer and the duplicate finder now require view permission on the source (GHSA-jrch-7jmm-qhr3) ([#3642](https://github.com/gtsteffaniak/filebrowser/pull/3642))
+ - [Low] HTML preview CSS `url()` rewriting no longer backtracks excessively on unterminated or whitespace-padded values ([#3496](https://github.com/gtsteffaniak/filebrowser/pull/3496))
+
+ **Notes**:
+ - [docker] ffmpeg upgraded from 9.0.1 to 9.1
+
+ **Bug Fixes**:
+ - fix(settings): preserve persisted backend scope quotas during merge ([#3472](https://github.com/gtsteffaniak/filebrowser/pull/3472))
+ - fix(archive): refuse `deleteAfter` when the new archive would be written inside an item that is about to be deleted ([#3480](https://github.com/gtsteffaniak/filebrowser/pull/3480))
+ - fix(archive): skip tar.gz root-directory entries during preflight and extraction ([#3462](https://github.com/gtsteffaniak/filebrowser/pull/3462))
+ - fix(indexing): cached directory sizes of zero override stale stored sizes ([#3460](https://github.com/gtsteffaniak/filebrowser/pull/3460))
+ - fix(indexing): a new folder's first computed size is propagated to ancestors ([#3542](https://github.com/gtsteffaniak/filebrowser/pull/3542))
+ - fix(indexing): bind batch folder-size SQL parameters in placeholder order ([#3458](https://github.com/gtsteffaniak/filebrowser/pull/3458))
+ - fix(frontend): saving default sidebar links no longer creates a share ([#3450](https://github.com/gtsteffaniak/filebrowser/pull/3450))
+ - fix(frontend): overwrite, rename, or skip confirmation is not shown repeatedly for the same operation ([#3459](https://github.com/gtsteffaniak/filebrowser/pull/3459))
+ - fix(frontend): Enter in new file/folder prompts submits once ([#3630](https://github.com/gtsteffaniak/filebrowser/pull/3630))
+ - fix(frontend): user edits stay reactive across dialogs ([#3581](https://github.com/gtsteffaniak/filebrowser/pull/3581))
+ - fix(frontend): users with no theme selection receive the default theme ([#3490](https://github.com/gtsteffaniak/filebrowser/pull/3490))
+ - fix(share): normalize public share, download, banner, and favicon URLs when FileBrowser is served under a subpath (`http.baseURL` / `http.externalUrl`) ([#3485](https://github.com/gtsteffaniak/filebrowser/pull/3485))
 
 ---
 
