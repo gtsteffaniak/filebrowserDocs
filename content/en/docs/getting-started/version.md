@@ -3,14 +3,14 @@ title: "Which version should I use?"
 description: "Understanding stable vs beta releases across v1.5.x, v2.0.x, v2.1.x, and v2.2.x"
 icon: "numbers"
 date: "2025-10-28T22:14:01Z"
-lastmod: "2026-12-07T14:30:00Z"
+lastmod: "2026-12-21T00:00:00Z"
 order: 5
 ---
 
 FileBrowser Quantum comes with two release channels (**stable** and **beta**) across **v1.5.x**, **v2.0.x**, **v2.1.x** (current stable), and **v2.2.x** (beta). Choosing the right version is an important first step.
 
 {{% alert context="info" %}}
-**Current state:** **`stable`** and **`latest`** point to **v2.1.0-stable** (current v2.1.x stable). **v1.5.x** is maintained on the **`1.5-stable`** tag only — not on `stable`/`latest`. **v2.0.x** remains available on **`2.0-stable`**. **v2.2.x** is on the **`beta`** channel (for example **v2.2.0-beta**). Upgrading from v1.x to v2.x requires a one-time migration — see {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing tags.
+**Current state:** **`stable`** and **`latest`** point to **v2.1.1-stable** (current v2.1.x stable). **v1.5.x** is maintained on the **`1.5-stable`** tag only — not on `stable`/`latest`. **v2.0.x** remains available on **`2.0-stable`**. **v2.2.x** is on the **`beta`** channel (for example **v2.2.0-beta**). Upgrading from v1.x to v2.x requires a one-time migration — see {{< doclink path="getting-started/v2/migration/" text="v2 migration guide" />}} before changing tags.
 {{% /alert %}}
 
 {{% alert context="success" %}}
@@ -21,7 +21,7 @@ FileBrowser Quantum comes with two release channels (**stable** and **beta**) ac
 
 ### Stable Release (v2.1.x)
 
-The `stable` and `latest` tags currently track **v2.1.x** (for example **v2.1.0-stable**). For production on the v2.1.x line, pin **`2.1-stable`** (or a full tag such as **`2.1.0-stable`**). The **`2-stable`** major tag tracks the current stable minor on v2 (now **v2.1.x**). **`2.0-stable`** remains on v2.0.x patch releases if you have not upgraded yet. Ideal for:
+The `stable` and `latest` tags currently track **v2.1.x** (for example **v2.1.1-stable**). For production on the v2.1.x line, pin **`2.1-stable`** (or a full tag such as **`2.1.1-stable`**). The **`2-stable`** major tag tracks the current stable minor on v2 (now **v2.1.x**). **`2.0-stable`** remains on v2.0.x patch releases if you have not upgraded yet. Ideal for:
 
 - New FileBrowser Quantum installs on v2
 - Production environments requiring stability
@@ -113,7 +113,7 @@ When using Docker, you have access to multiple tag formats for precise version c
 ### Tag Formats
 
 - **Release type tags**: `stable`, `beta`, `latest` — `latest` matches **`stable`** (currently v2.1.x). `beta` tracks v2.2.x.
-- **Full version tags**: `2.1.0-stable`, `2.2.0-beta` — pin to an exact release
+- **Full version tags**: `2.1.1-stable`, `2.2.0-beta` — pin to an exact release
 - **Major.minor tags**: `2.1-stable`, `2.0-stable`, `2.2-beta` — receive patch updates within that minor line
 - **Major tags**: `2-stable`, `2-beta` — `2-stable` tracks the current stable v2 minor (now v2.1.x); `2-beta` tracks the current beta v2 minor (now v2.2.x). Plan migrations when those floats advance to a new minor.
 
@@ -121,10 +121,10 @@ Legacy v1 examples still exist (`1.5-stable`, `1.5.8-stable`, and similar) but v
 
 ### Choosing the Right Tag
 
-- **For production (default v2.1.x)**: Use `stable`, `2.1-stable`, or a full tag such as `2.1.0-stable`.
+- **For production (default v2.1.x)**: Use `stable`, `2.1-stable`, or a full tag such as `2.1.1-stable`.
 - **For production (stay on v2.0.x)**: Use `2.0-stable` or a full tag such as `2.0.2-stable`.
 - **For testing v2.2.x**: Use `beta` or `2.2-beta`
-- **For locking a build**: Use a full tag such as `2.1.0-stable` or `2.2.0-beta`
+- **For locking a build**: Use a full tag such as `2.1.1-stable` or `2.2.0-beta`
 
 {{% alert context="info" %}}
 All version tags are available for both regular and slim images. For example: `2.1-stable-slim`, `2-stable-slim`, `beta-slim`.
